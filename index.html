@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Jaya Bharathi M.K — Portfolio</title>
+  <style>
+    :root{
+      --bg1:#0f1724; --bg2:#0b1220; --card:#0f1724;
+      --accent:#6ee7b7; --muted:#94a3b8; --glass: rgba(255,255,255,0.04);
+      --maxw:1100px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    html,body{height:100%; margin:0; background:
+      radial-gradient(800px 400px at 10% 10%, rgba(94,234,212,0.06), transparent 10%),
+      radial-gradient(700px 300px at 90% 90%, rgba(99,102,241,0.04), transparent 10%),
+      linear-gradient(180deg, var(--bg1), var(--bg2));
+      color:#e6eef6; -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+    }
+    .container{max-width:var(--maxw); margin:36px auto; padding:32px; display:grid; gap:20px;}
+    header{display:flex; gap:20px; align-items:center;}
+    .photo{width:120px;height:120px;border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,0.06);flex:0 0 120px;background:linear-gradient(180deg,#111827,#0b1220);display:flex;align-items:center;justify-content:center}
+    .photo img{width:100%;height:100%;object-fit:cover}
+    .title h1{margin:0;font-size:1.6rem}
+    .title p{margin:4px 0 0;color:var(--muted)}
+    .top-controls{margin-left:auto; display:flex; gap:8px; align-items:center}
+    button, .btn{background:transparent;border:1px solid rgba(255,255,255,0.06); color:var(--accent); padding:8px 10px;border-radius:8px; cursor:pointer}
+    .btn-muted{color:var(--muted); border-color: rgba(255,255,255,0.02)}
+    main{display:grid; grid-template-columns: 1fr 360px; gap:20px;}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); padding:18px; border-radius:12px; box-shadow: 0 6px 18px rgba(2,6,23,0.6); border:1px solid rgba(255,255,255,0.02)}
+    .section{margin-bottom:14px}
+    h2{margin:0 0 10px 0; font-size:1.05rem}
+    p, li{color:#cfe7f5; line-height:1.5}
+    ul{padding-left:18px;margin:6px 0}
+    .list-row{display:flex; gap:8px; align-items:center; flex-wrap:wrap}
+    .meta{color:var(--muted); font-size:0.9rem}
+    .project{border-left:3px solid rgba(255,255,255,0.03); padding-left:12px; margin-bottom:10px}
+    .edit-controls{display:flex; gap:6px; margin-top:8px}
+    .small{font-size:0.85rem; padding:6px 8px}
+    footer{margin-top:20px; text-align:center; color:var(--muted); font-size:0.9rem}
+    /* edit drawer */
+    #editorDrawer{position:fixed; right:18px; top:80px; width:380px; max-width:calc(100% - 40px); transform:translateY(0); z-index:40}
+    .drawer-inner{backdrop-filter: blur(6px); background:linear-gradient(180deg, rgba(6,8,15,0.9), rgba(6,8,15,0.87)); padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.03)}
+    label{display:block; font-size:0.85rem; color:var(--muted); margin-top:8px}
+    input[type="text"], textarea, select{width:100%; padding:8px; border-radius:8px; border:1px solid rgba(255,255,255,0.04); background:transparent; color:#e6eef6}
+    textarea{min-height:90px; resize:vertical}
+    .hidden{display:none}
+    .flex{display:flex; gap:8px; align-items:center}
+    .row{display:flex; gap:8px}
+    .right-col{padding-left:8px}
+    /* responsive */
+    @media (max-width:900px){
+      main{grid-template-columns:1fr; }
+      .photo{width:96px;height:96px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="photo card" id="photoBox">
+        <img id="profilePhoto" src="" alt="Your photo">
+      </div>
+      <div class="title">
+        <h1 id="nameTitle">Jaya Bharathi M.K</h1>
+        <p id="headline">Machine Learning Enthusiast • Full-Stack Developer • Data Analyst</p>
+        <div class="meta" id="contactMeta">Coimbatore • jayabharathi560@gmail.com • 8220386644</div>
+      </div>
+
+      <div class="top-controls">
+        <button id="toggleEdit" class="btn">Enter Edit Mode</button>
+        <button id="exportBtn" class="btn btn-muted">Export JSON</button>
+        <button id="importBtn" class="btn btn-muted">Import JSON</button>
+        <input id="importFile" type="file" accept="application/json" class="hidden">
+      </div>
+    </header>
+
+    <main>
+      <section>
+        <div class="card section">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <h2>About</h2>
+            <div id="aboutControls" class="edit-controls hidden">
+              <button class="small" data-action="edit" data-section="about">Edit</button>
+            </div>
+          </div>
+          <p id="aboutText">Motivated Computer Science postgraduate with strong skills in Python, Web Development, IoT, Big Data Analytics and Data Analysis. Skilled in building applications, solving problems using OOP concepts, and contributing effectively in cross-functional environments.</p>
+        </div>
+
+        <div class="card section">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <h2>Projects</h2>
+            <div id="projectsControls" class="edit-controls hidden">
+              <button class="small" id="addProject">Add</button>
+            </div>
+          </div>
+          <div id="projectsList">
+            <!-- project items injected here -->
+          </div>
+        </div>
+
+        <div class="card section">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <h2>Certifications</h2>
+            <div id="certControls" class="edit-controls hidden">
+              <button class="small" id="addCert">Add</button>
+            </div>
+          </div>
+          <ul id="certList"></ul>
+        </div>
+
+        <div class="card section">
+          <div style="display:flex; justify-content:space-between; align-items:center">
+            <h2>Achievements</h2>
+            <div id="achControls" class="edit-controls hidden">
+              <button class="small" id="addAch">Add</button>
+            </div>
+          </div>
+          <ul id="achList"></ul>
+        </div>
+
+      </section>
+
+      <aside>
+        <div class="card section">
+          <h2>Education</h2>
+          <div id="eduList"></div>
+          <div class="edit-controls hidden" id="eduControls"><button class="small" id="addEdu">Add</button></div>
+        </div>
+
+        <div class="card section">
+          <h2>Skills</h2>
+          <div id="skillsList" class="list-row"></div>
+          <div class="edit-controls hidden" id="skillsControls"><button class="small" id="addSkill">Add</button></div>
+        </div>
+
+        <div class="card section">
+          <h2>Internships</h2>
+          <div id="internList"></div>
+          <div class="edit-controls hidden" id="internControls"><button class="small" id="addIntern">Add</button></div>
+        </div>
+
+        <div class="card section">
+          <h2>Contact</h2>
+          <p id="contactInfo">Email: jayabharathi560@gmail.com<br>Phone: 8220386644<br>Location: Coimbatore</p>
+          <div class="edit-controls hidden" id="contactControls"><button class="small" data-action="edit" data-section="contact">Edit</button></div>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <div class="meta">Built with ✨ — Editable offline. Export / Import JSON to backup your portfolio.</div>
+    </footer>
+  </div>
+
+  <!-- Editor drawer -->
+  <div id="editorDrawer" class="hidden">
+    <div class="drawer-inner" id="drawerInner">
+      <h3 id="drawerTitle">Edit</h3>
+
+      <div id="drawerBody"></div>
+
+      <div style="display:flex; gap:8px; margin-top:12px; justify-content:flex-end">
+        <button id="saveBtn" class="btn">Save</button>
+        <button id="cancelBtn" class="btn btn-muted">Cancel</button>
+      </div>
+      <div style="margin-top:10px;">
+        <button id="logoutBtn" class="btn btn-muted small hidden">Logout Edit Mode</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+/* =========================
+   Portfolio Editor Script
+   ========================= */
+
+const DEFAULT_DATA = {
+  meta:{ name:"Jaya Bharathi M.K", headline:"Machine Learning Enthusiast • Full-Stack Developer • Data Analyst",
+         contact:"Coimbatore • jayabharathi560@gmail.com • 8220386644", email:"jayabharathi560@gmail.com", phone:"8220386644", location:"Coimbatore"
+  },
+  about: "Motivated Computer Science postgraduate with strong skills in Python, Web Development, IoT, Big Data Analytics and Data Analysis. Skilled in building applications, solving problems using OOP concepts, and contributing effectively in cross-functional environments.",
+  photo: "", // base64 string
+  projects:[
+    {title:"Online Tender Fried Chicken Ordering System", desc:"Designed a responsive food ordering website with login/signup. Tools: HTML, CSS, JS, PHP, MySQL"},
+    {title:"Students Task Analyzer System", desc:"Built an educational platform combining virtual classrooms, video conferencing and secure exams. Tools: Django, HTML, CSS, JS, SQLite"},
+    {title:"Retail Sales Analysis & Forecasting (Machine Learning Project)", desc:"Analyzed monthly sales data; implemented Linear Regression, Random Forest and SARIMAX to forecast revenue. Tools: Python, Pandas, Scikit-Learn, Matplotlib"},
+    {title:"Retail Web Portal (Full-Stack Project)", desc:"Built a retail portal with login, product purchase, billing and sales dashboard. Tools: HTML, CSS, JS, Python API, MongoDB"}
+  ],
+  certifications:[
+    "Introduction to IoT – CISCO (2022)",
+    "Programming Basics – Great Learning (2021)",
+    "Networking in Java – Great Learning (2023)",
+    "Functions in Python – Great Learning (2023)",
+    "Python for Data Analytics – Great Learning (2023)",
+    "IoT – Infosys Springboard (2025)",
+    "Life Skills – Magic Bus India Foundation (2025)"
+  ],
+  achievements:[
+    "Presented paper at ICSSR National Seminar on Big Data Analytics, CHRIST University (Aug 2022)",
+    "Participated in Smart India Hackathon – Water Quality Analysis"
+  ],
+  education:[
+    {degree:"M.Sc. Computer Science", institute:"PSG College of Arts & Science, Coimbatore", period:"2024–2026", score:"89.5%"},
+    {degree:"B.Sc. Information Technology", institute:"KPR College of Arts Science and Research, Coimbatore", period:"2021–2024", score:"90%"},
+    {degree:"HSC", institute:"Vivekananda Vidyalaya Matric Hr. Sec School, Tirupur", period:"2019–2020", score:"78%"}
+  ],
+  skills:["Python","SQL","JavaScript","Web Development","Django","MongoDB","Data Analysis"],
+  internships:[
+    {org:"Workfreaks Corporate Services Pvt Ltd – Chennai", role:"HR & Digital Marketing (65 hours)"},
+    {org:"Clover Technologies – Coimbatore", role:"Corporate Trainee – Industrial IoT 4.0 (120 hours)"}
+  ]
+};
+
+/* ---------- Storage helpers ---------- */
+const LS_KEY = "jb_portfolio_v1";
+const PASS_KEY = "jb_portfolio_pass_v1"; // store hashed password
+
+function loadData(){
+  try{
+    const raw = localStorage.getItem(LS_KEY);
+    if(raw) return JSON.parse(raw);
+  }catch(e){}
+  return DEFAULT_DATA;
+}
+function saveData(d){ localStorage.setItem(LS_KEY, JSON.stringify(d)); }
+
+/* ---------- Render functions ---------- */
+let data = loadData();
+const el = id => document.getElementById(id);
+
+function renderAll(){
+  el("nameTitle").textContent = data.meta.name;
+  el("headline").textContent = data.meta.headline;
+  el("contactMeta").textContent = data.meta.contact;
+  el("aboutText").textContent = data.about;
+  el("contactInfo").innerHTML = `Email: ${data.meta.email}<br>Phone: ${data.meta.phone}<br>Location: ${data.meta.location}`;
+
+  // photo
+  const photoEl = el("profilePhoto");
+  if(data.photo) photoEl.src = data.photo;
+  else photoEl.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400"><rect width="100%" height="100%" fill="#0b1220"/><text x="50%" y="50%" fill="#94a3b8" font-size="28" dominant-baseline="middle" text-anchor="middle">Upload Photo</text></svg>');
+
+  // projects
+  const projectsList = el("projectsList"); projectsList.innerHTML="";
+  data.projects.forEach((p, idx)=>{
+    const div = document.createElement("div"); div.className="project";
+    div.innerHTML = `<strong>${p.title}</strong><div class="meta">${p.desc}</div>`;
+    // controls
+    const controls = document.createElement("div"); controls.className="edit-controls hidden";
+    controls.innerHTML = `<button class="small" data-action="edit" data-section="projects" data-index="${idx}">Edit</button>
+                          <button class="small" data-action="delete" data-section="projects" data-index="${idx}">Delete</button>`;
+    div.appendChild(controls);
+    projectsList.appendChild(div);
+  });
+
+  // certifications
+  const certList = el("certList"); certList.innerHTML="";
+  data.certifications.forEach((c, i)=>{ const li=document.createElement("li"); li.textContent=c; li.dataset.index=i; certList.appendChild(li); });
+
+  // achievements
+  const achList = el("achList"); achList.innerHTML="";
+  data.achievements.forEach((a,i)=>{ const li=document.createElement("li"); li.textContent=a; li.dataset.index=i; achList.appendChild(li); });
+
+  // education
+  const eduList = el("eduList"); eduList.innerHTML="";
+  data.education.forEach((e,i)=>{
+    const d=document.createElement("div");
+    d.innerHTML = `<strong>${e.degree}</strong><div class="meta">${e.institute} • ${e.period} • ${e.score}</div>`;
+    eduList.appendChild(d);
+  });
+
+  // skills
+  const skillsList = el("skillsList"); skillsList.innerHTML="";
+  data.skills.forEach((s)=>{ const b=document.createElement("div"); b.style.padding="6px 10px"; b.style.borderRadius="8px"; b.style.background="rgba(255,255,255,0.02)"; b.textContent=s; skillsList.appendChild(b); });
+
+  // internships
+  const internList = el("internList"); internList.innerHTML="";
+  data.internships.forEach((it)=>{ const d=document.createElement("div"); d.innerHTML = `<strong>${it.org}</strong><div class="meta">${it.role}</div>`; internList.appendChild(d);});
+}
+renderAll();
+
+/* ---------- Edit mode / password ---------- */
+let editMode=false;
+const toggleBtn = el("toggleEdit");
+const editorDrawer = el("editorDrawer"); const drawerBody = el("drawerBody"); const drawerTitle = el("drawerTitle");
+const logoutBtn = el("logoutBtn");
+
+async function askPassword(promptText="Enter password to edit"){
+  // use window.crypto.subtle for hashing
+  const pass = prompt(promptText);
+  if(!pass) return null;
+  const enc = new TextEncoder().encode(pass);
+  const hashBuf = await crypto.subtle.digest('SHA-256', enc);
+  const hashArr = Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2,'0')).join('');
+  return hashArr;
+}
+
+async function ensureEditAccess(){
+  const stored = localStorage.getItem(PASS_KEY);
+  if(!stored){
+    // first-time: set password
+    if(confirm("No editor password set. Create one now?")){
+      const h = await askPassword("Create a new editor password (will be stored locally hashed)");
+      if(h){ localStorage.setItem(PASS_KEY, h); alert("Password set. Now enter edit mode."); return true; }
+      return false;
+    }
+    return false;
+  } else {
+    const h = await askPassword("Enter editor password");
+    if(!h) return false;
+    if(h === stored) return true;
+    alert("Wrong password");
+    return false;
+  }
+}
+
+async function enterEditMode(){
+  const ok = await ensureEditAccess();
+  if(!ok) return;
+  editMode=true;
+  toggleBtn.textContent="Exit Edit Mode";
+  document.querySelectorAll(".edit-controls").forEach(elm=>elm.classList.remove("hidden"));
+  logoutBtn.classList.remove("hidden");
+}
+function exitEditMode(){
+  editMode=false;
+  toggleBtn.textContent="Enter Edit Mode";
+  document.querySelectorAll(".edit-controls").forEach(elm=>elm.classList.add("hidden"));
+  editorDrawer.classList.add("hidden");
+  logoutBtn.classList.add("hidden");
+}
+
+toggleBtn.addEventListener("click", async ()=>{
+  if(!editMode) await enterEditMode(); else { exitEditMode(); }
+});
+logoutBtn.addEventListener("click", ()=>{
+  exitEditMode();
+});
+
+/* ---------- Editor drawer helpers ---------- */
+function openDrawer(title, htmlContent, onSave){
+  drawerTitle.textContent = title;
+  drawerBody.innerHTML = htmlContent;
+  document.querySelectorAll("#drawerBody input, #drawerBody textarea").forEach(i=>i.addEventListener("keydown", (e)=>{ if(e.key==='Enter' && (e.target.tagName!=='TEXTAREA')) saveDrawer(); }));
+  editorDrawer.classList.remove("hidden");
+  saveDrawer = ()=>{
+    onSave();
+    saveData(data);
+    renderAll();
+    editorDrawer.classList.add("hidden");
+  }
+  cancelDrawer = ()=>{
+    editorDrawer.classList.add("hidden");
+  }
+  el("saveBtn").onclick = ()=> saveDrawer();
+  el("cancelBtn").onclick = ()=> cancelDrawer();
+}
+
+/* ---------- Add / Edit actions ---------- */
+
+// About
+document.addEventListener("click", async (ev)=>{
+  const t = ev.target;
+  if(t.dataset && t.dataset.action === 'edit'){
+    if(!editMode) return alert("Enter edit mode first");
+    const section = t.dataset.section;
+    if(section === 'about'){
+      openDrawer("Edit About", `<label>About text</label><textarea id="aboutInput">${data.about}</textarea>`, ()=>{
+        data.about = el("aboutInput").value.trim();
+      });
+    } else if(section === 'contact'){
+      openDrawer("Edit Contact", `<label>Email</label><input id="metaEmail" type="text" value="${data.meta.email}"/><label>Phone</label><input id="metaPhone" type="text" value="${data.meta.phone}"/><label>Location</label><input id="metaLoc" type="text" value="${data.meta.location}"/>`, ()=>{
+        data.meta.email = el("metaEmail").value.trim();
+        data.meta.phone = el("metaPhone").value.trim();
+        data.meta.location = el("metaLoc").value.trim();
+        data.meta.contact = `${data.meta.location} • ${data.meta.email} • ${data.meta.phone}`;
+      });
+    }
+  }
+
+  // projects edit/delete
+  if(t.dataset && t.dataset.section === 'projects'){
+    const idx = parseInt(t.dataset.index);
+    if(t.dataset.action === 'edit'){
+      openDrawer("Edit Project", `<label>Title</label><input id="projTitle" type="text" value="${data.projects[idx].title}"/><label>Description</label><textarea id="projDesc">${data.projects[idx].desc}</textarea>`, ()=>{
+        data.projects[idx].title = el("projTitle").value.trim();
+        data.projects[idx].desc = el("projDesc").value.trim();
+      });
+    } else if(t.dataset.action === 'delete'){
+      if(confirm("Delete this project?")){ data.projects.splice(idx,1); saveData(data); renderAll(); }
+    }
+  }
+});
+
+// add project
+el("addProject").addEventListener("click", ()=>{
+  openDrawer("Add Project", `<label>Title</label><input id="projTitle" type="text"/><label>Description</label><textarea id="projDesc"></textarea>`, ()=>{
+    const t=el("projTitle").value.trim(); const d=el("projDesc").value.trim();
+    if(t) data.projects.unshift({title:t, desc:d});
+  });
+});
+
+// certifications add
+el("addCert").addEventListener("click", ()=> openDrawer("Add Certification", `<label>Certification text</label><input id="certText" type="text"/>`, ()=>{
+  const v = el("certText").value.trim(); if(v) data.certifications.unshift(v);
+}));
+
+// achievements add
+el("addAch").addEventListener("click", ()=> openDrawer("Add Achievement", `<label>Achievement text</label><input id="achText" type="text"/>`, ()=>{
+  const v = el("achText").value.trim(); if(v) data.achievements.unshift(v);
+}));
+
+// education add
+el("addEdu").addEventListener("click", ()=> openDrawer("Add Education", `<label>Degree</label><input id="eduDegree" type="text"/><label>Institute</label><input id="eduInst" type="text"/><label>Period</label><input id="eduPeriod" type="text"/><label>Score</label><input id="eduScore" type="text"/>`, ()=>{
+  const e={degree:el("eduDegree").value.trim(), institute:el("eduInst").value.trim(), period:el("eduPeriod").value.trim(), score:el("eduScore").value.trim()};
+  if(e.degree) data.education.unshift(e);
+}));
+
+// skills add
+el("addSkill").addEventListener("click", ()=> openDrawer("Add Skill", `<label>Skill</label><input id="skillText" type="text"/>`, ()=>{ const v=el("skillText").value.trim(); if(v) data.skills.unshift(v);}))
+
+// add intern
+el("addIntern").addEventListener("click", ()=> openDrawer("Add Internship", `<label>Organization</label><input id="intOrg" type="text"/><label>Role & Details</label><input id="intRole" type="text"/>`, ()=>{
+  const org=el("intOrg").value.trim(); const role=el("intRole").value.trim();
+  if(org) data.internships.unshift({org, role});
+}));
+
+/* ---------- Photo upload ---------- */
+el("photoBox").addEventListener("click", ()=>{
+  if(!editMode) return alert("Enter edit mode to change photo");
+  const inp = document.createElement("input"); inp.type="file"; inp.accept="image/*";
+  inp.onchange = e=>{
+    const f = e.target.files[0];
+    if(!f) return;
+    const reader = new FileReader();
+    reader.onload = ev=>{
+      data.photo = ev.target.result;
+      saveData(data); renderAll();
+    };
+    reader.readAsDataURL(f);
+  };
+  inp.click();
+});
+
+/* ---------- Export / Import ---------- */
+el("exportBtn").addEventListener("click", ()=>{
+  const a = document.createElement("a"); a.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(JSON.stringify(data,null,2));
+  a.download = 'jb_portfolio_export.json'; a.click();
+});
+
+el("importBtn").addEventListener("click", ()=> el("importFile").click());
+el("importFile").addEventListener("change", (e)=>{
+  const f = e.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = ev=>{
+    try{
+      const parsed = JSON.parse(ev.target.result);
+      if(confirm("Importing will overwrite current portfolio data. Continue?")){ data = parsed; saveData(data); renderAll(); alert("Imported."); }
+    }catch(err){ alert("Invalid JSON"); }
+  }
+  r.readAsText(f);
+});
+
+/* ---------- Save on unload ---------- */
+window.addEventListener("beforeunload", ()=> saveData(data));
+
+/* ---------- first render ---------- */
+renderAll();
+
+</script>
+</body>
+</html>
